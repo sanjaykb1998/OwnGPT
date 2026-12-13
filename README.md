@@ -1,8 +1,6 @@
 # OwnGPT
 
-# BappyGPT
-
-BappyGPT is an open-source **agentic AI chatbot** built with **Python, FastAPI, LangGraph, LangChain, Google Gemini, Tavily, ChromaDB, and SQLite**.
+OwnGPT is an open-source **agentic AI chatbot** built with **Python, FastAPI, LangGraph, LangChain, Google Gemini, Tavily, ChromaDB, and SQLite**.
 
 It supports real-time streaming chat, document uploads, retrieval-augmented generation (RAG), web search, conversation memory, and a simple web UI.
 
@@ -63,13 +61,13 @@ Optional for deployment:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/entbappy/BappyGPT.git
+git clone https://github.com/sanjaykb1998/OwnGPT.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd BappyGPT
+cd OwnGPT
 ```
 
 ### 3. Create a virtual environment
@@ -77,7 +75,7 @@ cd BappyGPT
 Using conda:
 
 ```bash
-conda create -n bappygpt python=3.11 -y
+conda create -n owngpt python=3.11 -y
 ```
 using venv(run below command in terminal)
 ---------------------------------------
@@ -87,7 +85,7 @@ python -m venv owngpt
 ### 4. Activate the virtual environment
 
 ```bash
-conda activate bappygpt
+conda activate owngpt
 ```
 owngpt\Scripts\activate
 
@@ -112,7 +110,7 @@ TAVILY_API_KEY=your_tavily_api_key
 LANGSMITH_TRACING=false
 LANGSMITH_ENDPOINT=https://api.smith.langchain.com
 LANGSMITH_API_KEY=your_langsmith_api_key
-LANGSMITH_PROJECT=bappygpt
+LANGSMITH_PROJECT=OwnGPT
 ```
 
 If you do not want to use LangSmith tracing, keep:
@@ -142,7 +140,7 @@ http://127.0.0.1:8080
 ## Project Structure
 
 ```text
-BappyGPT/
+OwnGPT/
 │
 ├── app.py                  # FastAPI app and streaming chat endpoints
 ├── agent.py                # LangGraph agent setup and tool orchestration
@@ -168,18 +166,18 @@ BappyGPT/
 ### 1. Build the Docker image
 
 ```bash
-docker build -t bappygpt .
+docker build -t OwnGPT .
 ```
 
 ### 2. Run the Docker container
 
 ```bash
 docker run -d \
-  --name bappygpt \
+  --name OwnGPT \
   --restart always \
   -p 8080:8080 \
   --env-file .env \
-  bappygpt
+  OwnGPT
 ```
 
 The app will be available at:
@@ -222,13 +220,13 @@ Create an Amazon ECR repository.
 Example full ECR image URI:
 
 ```text
-315865595366.dkr.ecr.us-east-1.amazonaws.com/bappygpt
+315865595366.dkr.ecr.us-east-1.amazonaws.com/OwnGPT
 ```
 
 For GitHub Secrets, only save the repository name:
 
 ```text
-ECR_REPO=bappygpt
+ECR_REPO=OwnGPT
 ```
 
 Do not save the full ECR URI as `ECR_REPO`.
@@ -334,11 +332,11 @@ Example:
 
 ```text
 AWS_DEFAULT_REGION=us-east-1
-ECR_REPO=bappygpt
+ECR_REPO=OwnGPT
 GOOGLE_MODEL=gemini-2.5-flash
 LANGSMITH_TRACING=true
 LANGSMITH_ENDPOINT=https://api.smith.langchain.com
-LANGSMITH_PROJECT=bappygpt
+LANGSMITH_PROJECT=OwnGPT
 ```
 
 ---
